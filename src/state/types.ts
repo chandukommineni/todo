@@ -1,0 +1,10 @@
+export interface Todo {
+  id: string;
+  title: string;
+  completed: boolean;
+  /** Epoch ms the todo was created. Metadata; list order is maintained by insertion. */
+  createdAt: number;
+}
+
+export type TodoAction =
+  | { type: 'add'; id: string; title: string; createdAt: number };

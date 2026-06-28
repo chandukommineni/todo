@@ -88,12 +88,12 @@ The owner opens the app and sees a single centered card: a heading, a text input
 
 **Acceptance criteria**
 
-- [ ] **5.1.1** On load, the app renders a single-column card containing a heading, an auto-focused text input, an "Add" button, and a list region.
-- [ ] **5.1.2** Entering non-empty text and pressing Enter creates a new todo with `completed === false`; clicking "Add" with non-empty text does the same.
-- [ ] **5.1.3** A newly added todo renders at the top of the list, above all existing todos.
-- [ ] **5.1.4** Submitting empty or whitespace-only text creates no todo and leaves the rendered list unchanged.
-- [ ] **5.1.5** After a successful add, the input value is cleared and the input regains focus.
-- [ ] **5.1.6** When the todo collection is empty, a friendly empty-state message is shown in place of the list.
+- [x] **5.1.1** On load, the app renders a single-column card containing a heading, an auto-focused text input, an "Add" button, and a list region.
+- [x] **5.1.2** Entering non-empty text and pressing Enter creates a new todo with `completed === false`; clicking "Add" with non-empty text does the same.
+- [x] **5.1.3** A newly added todo renders at the top of the list, above all existing todos.
+- [x] **5.1.4** Submitting empty or whitespace-only text creates no todo and leaves the rendered list unchanged.
+- [x] **5.1.5** After a successful add, the input value is cleared and the input regains focus.
+- [x] **5.1.6** When the todo collection is empty, a friendly empty-state message is shown in place of the list.
 
 **Accessibility (advisory, non-blocking — §6.2):** the input has an accessible label; the "Add" button has an accessible name; the add flow is fully operable by keyboard (Enter) with visible focus.
 
