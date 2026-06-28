@@ -88,12 +88,12 @@ The owner opens the app and sees a single centered card: a heading, a text input
 
 **Acceptance criteria**
 
-- [ ] **5.1.1** On load, the app renders a single-column card containing a heading, an auto-focused text input, an "Add" button, and a list region.
-- [ ] **5.1.2** Entering non-empty text and pressing Enter creates a new todo with `completed === false`; clicking "Add" with non-empty text does the same.
-- [ ] **5.1.3** A newly added todo renders at the top of the list, above all existing todos.
-- [ ] **5.1.4** Submitting empty or whitespace-only text creates no todo and leaves the rendered list unchanged.
-- [ ] **5.1.5** After a successful add, the input value is cleared and the input regains focus.
-- [ ] **5.1.6** When the todo collection is empty, a friendly empty-state message is shown in place of the list.
+- [x] **5.1.1** On load, the app renders a single-column card containing a heading, an auto-focused text input, an "Add" button, and a list region.
+- [x] **5.1.2** Entering non-empty text and pressing Enter creates a new todo with `completed === false`; clicking "Add" with non-empty text does the same.
+- [x] **5.1.3** A newly added todo renders at the top of the list, above all existing todos.
+- [x] **5.1.4** Submitting empty or whitespace-only text creates no todo and leaves the rendered list unchanged.
+- [x] **5.1.5** After a successful add, the input value is cleared and the input regains focus.
+- [x] **5.1.6** When the todo collection is empty, a friendly empty-state message is shown in place of the list.
 
 **Accessibility (advisory, non-blocking — §6.2):** the input has an accessible label; the "Add" button has an accessible name; the add flow is fully operable by keyboard (Enter) with visible focus.
 
@@ -125,12 +125,12 @@ Each todo row now shows a checkbox. Clicking it marks the item complete — rend
 
 **Acceptance criteria**
 
-- [ ] **5.2.1** Each todo row renders a checkbox reflecting its `completed` state.
-- [ ] **5.2.2** Clicking a row's checkbox toggles that todo between active and completed.
-- [ ] **5.2.3** A completed todo is rendered with a strikethrough and a visually distinct completed style.
-- [ ] **5.2.4** Toggling one todo changes only that todo's state; all others are unchanged.
-- [ ] **5.2.5** A footer shows "N items left", where N is the count of active todos, updating on toggle and on add.
-- [ ] **5.2.6** The counter uses correct grammar at the boundary: exactly one active todo reads "1 item left".
+- [x] **5.2.1** Each todo row renders a checkbox reflecting its `completed` state.
+- [x] **5.2.2** Clicking a row's checkbox toggles that todo between active and completed.
+- [x] **5.2.3** A completed todo is rendered with a strikethrough and a visually distinct completed style.
+- [x] **5.2.4** Toggling one todo changes only that todo's state; all others are unchanged.
+- [x] **5.2.5** A footer shows "N items left", where N is the count of active todos, updating on toggle and on add.
+- [x] **5.2.6** The counter uses correct grammar at the boundary: exactly one active todo reads "1 item left".
 
 **Accessibility (advisory, non-blocking — §6.2):** the checkbox is keyboard-operable and named by its todo's title; completed state is not conveyed by color alone (strikethrough + checked control); the counter sits in an `aria-live="polite"` region so changes are announced.
 
@@ -161,10 +161,10 @@ Each todo row gains a delete control. Activating it removes that single item fro
 
 **Acceptance criteria**
 
-- [ ] **5.3.1** Each todo row renders a delete control.
-- [ ] **5.3.2** Activating a row's delete control removes exactly that todo; all other todos remain.
-- [ ] **5.3.3** After a delete, the "N items left" counter reflects the new active count.
-- [ ] **5.3.4** Deleting the last remaining todo restores the no-todos empty-state message.
+- [x] **5.3.1** Each todo row renders a delete control.
+- [x] **5.3.2** Activating a row's delete control removes exactly that todo; all other todos remain.
+- [x] **5.3.3** After a delete, the "N items left" counter reflects the new active count.
+- [x] **5.3.4** Deleting the last remaining todo restores the no-todos empty-state message.
 
 **Accessibility (advisory, non-blocking — §6.2):** the delete control is a real button with an accessible name (e.g. "Delete <title>") and is keyboard-activatable.
 
@@ -195,13 +195,13 @@ The footer gains three controls — All, Active, Completed — with All selected
 
 **Acceptance criteria**
 
-- [ ] **5.4.1** The footer shows All / Active / Completed controls; All is selected by default on first load.
-- [ ] **5.4.2** Selecting "Active" shows only todos with `completed === false`.
-- [ ] **5.4.3** Selecting "Completed" shows only todos with `completed === true`.
-- [ ] **5.4.4** Selecting "All" shows every todo.
-- [ ] **5.4.5** The "N items left" counter reflects the total active count regardless of which filter is selected.
-- [ ] **5.4.6** The currently selected filter is visually indicated.
-- [ ] **5.4.7** When no todos match the selected filter, a filter-aware empty-state message is shown, distinct from the no-todos-at-all message.
+- [x] **5.4.1** The footer shows All / Active / Completed controls; All is selected by default on first load.
+- [x] **5.4.2** Selecting "Active" shows only todos with `completed === false`.
+- [x] **5.4.3** Selecting "Completed" shows only todos with `completed === true`.
+- [x] **5.4.4** Selecting "All" shows every todo.
+- [x] **5.4.5** The "N items left" counter reflects the total active count regardless of which filter is selected.
+- [x] **5.4.6** The currently selected filter is visually indicated.
+- [x] **5.4.7** When no todos match the selected filter, a filter-aware empty-state message is shown, distinct from the no-todos-at-all message.
 
 **Accessibility (advisory, non-blocking — §6.2):** filter controls are keyboard-operable; the selected filter is conveyed via `aria-current`/`aria-pressed`, not color alone.
 
@@ -235,11 +235,11 @@ sequenceDiagram
 
 **Acceptance criteria**
 
-- [ ] **5.5.1** Whenever the todo collection changes (add, toggle, delete), the new collection is written to localStorage as a versioned blob `{ version, todos }`.
-- [ ] **5.5.2** On app start, todos are read from localStorage and rendered, preserving newest-first order.
-- [ ] **5.5.3** A full page reload preserves every todo's `id`, `title`, `completed` state, and relative order.
-- [ ] **5.5.4** If stored data is absent, unparseable, or has an unrecognized `version`, the app starts with an empty list and does not throw.
-- [ ] **5.5.5** If localStorage is unavailable or a write fails (private mode / quota), the app continues to function in-memory for the session without crashing.
+- [x] **5.5.1** Whenever the todo collection changes (add, toggle, delete), the new collection is written to localStorage as a versioned blob `{ version, todos }`.
+- [x] **5.5.2** On app start, todos are read from localStorage and rendered, preserving newest-first order.
+- [x] **5.5.3** A full page reload preserves every todo's `id`, `title`, `completed` state, and relative order.
+- [x] **5.5.4** If stored data is absent, unparseable, or has an unrecognized `version`, the app starts with an empty list and does not throw.
+- [x] **5.5.5** If localStorage is unavailable or a write fails (private mode / quota), the app continues to function in-memory for the session without crashing.
 
 **Accessibility (advisory, non-blocking — §6.2):** no new interactive surface; confirm no regression to prior slices' keyboard/focus behavior.
 
