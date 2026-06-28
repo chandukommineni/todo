@@ -1,18 +1,25 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useReducer,
   type Dispatch,
   type ReactNode,
 } from 'react';
 import type { Todo, TodoAction } from './types';
 import { todoReducer } from './todoReducer';
+import { loadTodos, saveTodos } from './persistence/storage';
 
 const TodosContext = createContext<Todo[] | null>(null);
 const TodoDispatchContext = createContext<Dispatch<TodoAction> | null>(null);
 
 export function TodoProvider({ children }: { children: ReactNode }) {
-  const [todos, dispatch] = useReducer(todoReducer, []);
+  // Lazy init rehydrates from storage; the effect mirrors every change back.
+  const [todos, dispatch] = useReducer(todoReducer, [] as Todo[], loadTodos);
+
+  useEffect(() => {
+    saveTodos(todos);
+  }, [todos]);
 
   return (
     <TodosContext.Provider value={todos}>

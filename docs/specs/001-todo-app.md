@@ -235,11 +235,11 @@ sequenceDiagram
 
 **Acceptance criteria**
 
-- [ ] **5.5.1** Whenever the todo collection changes (add, toggle, delete), the new collection is written to localStorage as a versioned blob `{ version, todos }`.
-- [ ] **5.5.2** On app start, todos are read from localStorage and rendered, preserving newest-first order.
-- [ ] **5.5.3** A full page reload preserves every todo's `id`, `title`, `completed` state, and relative order.
-- [ ] **5.5.4** If stored data is absent, unparseable, or has an unrecognized `version`, the app starts with an empty list and does not throw.
-- [ ] **5.5.5** If localStorage is unavailable or a write fails (private mode / quota), the app continues to function in-memory for the session without crashing.
+- [x] **5.5.1** Whenever the todo collection changes (add, toggle, delete), the new collection is written to localStorage as a versioned blob `{ version, todos }`.
+- [x] **5.5.2** On app start, todos are read from localStorage and rendered, preserving newest-first order.
+- [x] **5.5.3** A full page reload preserves every todo's `id`, `title`, `completed` state, and relative order.
+- [x] **5.5.4** If stored data is absent, unparseable, or has an unrecognized `version`, the app starts with an empty list and does not throw.
+- [x] **5.5.5** If localStorage is unavailable or a write fails (private mode / quota), the app continues to function in-memory for the session without crashing.
 
 **Accessibility (advisory, non-blocking — §6.2):** no new interactive surface; confirm no regression to prior slices' keyboard/focus behavior.
 
