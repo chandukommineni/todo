@@ -6,6 +6,8 @@ export interface Todo {
   createdAt: number;
 }
 
+export type Filter = 'all' | 'active' | 'completed';
+
 export type TodoAction =
   | { type: 'add'; id: string; title: string; createdAt: number }
   | { type: 'toggle'; id: string }

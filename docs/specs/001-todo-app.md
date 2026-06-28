@@ -195,13 +195,13 @@ The footer gains three controls — All, Active, Completed — with All selected
 
 **Acceptance criteria**
 
-- [ ] **5.4.1** The footer shows All / Active / Completed controls; All is selected by default on first load.
-- [ ] **5.4.2** Selecting "Active" shows only todos with `completed === false`.
-- [ ] **5.4.3** Selecting "Completed" shows only todos with `completed === true`.
-- [ ] **5.4.4** Selecting "All" shows every todo.
-- [ ] **5.4.5** The "N items left" counter reflects the total active count regardless of which filter is selected.
-- [ ] **5.4.6** The currently selected filter is visually indicated.
-- [ ] **5.4.7** When no todos match the selected filter, a filter-aware empty-state message is shown, distinct from the no-todos-at-all message.
+- [x] **5.4.1** The footer shows All / Active / Completed controls; All is selected by default on first load.
+- [x] **5.4.2** Selecting "Active" shows only todos with `completed === false`.
+- [x] **5.4.3** Selecting "Completed" shows only todos with `completed === true`.
+- [x] **5.4.4** Selecting "All" shows every todo.
+- [x] **5.4.5** The "N items left" counter reflects the total active count regardless of which filter is selected.
+- [x] **5.4.6** The currently selected filter is visually indicated.
+- [x] **5.4.7** When no todos match the selected filter, a filter-aware empty-state message is shown, distinct from the no-todos-at-all message.
 
 **Accessibility (advisory, non-blocking — §6.2):** filter controls are keyboard-operable; the selected filter is conveyed via `aria-current`/`aria-pressed`, not color alone.
 
