@@ -125,12 +125,12 @@ Each todo row now shows a checkbox. Clicking it marks the item complete — rend
 
 **Acceptance criteria**
 
-- [ ] **5.2.1** Each todo row renders a checkbox reflecting its `completed` state.
-- [ ] **5.2.2** Clicking a row's checkbox toggles that todo between active and completed.
-- [ ] **5.2.3** A completed todo is rendered with a strikethrough and a visually distinct completed style.
-- [ ] **5.2.4** Toggling one todo changes only that todo's state; all others are unchanged.
-- [ ] **5.2.5** A footer shows "N items left", where N is the count of active todos, updating on toggle and on add.
-- [ ] **5.2.6** The counter uses correct grammar at the boundary: exactly one active todo reads "1 item left".
+- [x] **5.2.1** Each todo row renders a checkbox reflecting its `completed` state.
+- [x] **5.2.2** Clicking a row's checkbox toggles that todo between active and completed.
+- [x] **5.2.3** A completed todo is rendered with a strikethrough and a visually distinct completed style.
+- [x] **5.2.4** Toggling one todo changes only that todo's state; all others are unchanged.
+- [x] **5.2.5** A footer shows "N items left", where N is the count of active todos, updating on toggle and on add.
+- [x] **5.2.6** The counter uses correct grammar at the boundary: exactly one active todo reads "1 item left".
 
 **Accessibility (advisory, non-blocking — §6.2):** the checkbox is keyboard-operable and named by its todo's title; completed state is not conveyed by color alone (strikethrough + checked control); the counter sits in an `aria-live="polite"` region so changes are announced.
 

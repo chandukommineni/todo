@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { todoReducer, addTodo } from './todoReducer';
+import { todoReducer, addTodo, toggleTodo } from './todoReducer';
 import type { Todo } from './types';
 
 const makeTodo = (over: Partial<Todo> = {}): Todo => ({
@@ -46,5 +46,33 @@ describe('todoReducer — add (slice 5.1)', () => {
     expect(action.title).toBe('write tests');
     expect(action.id).toBeTruthy();
     expect(typeof action.createdAt).toBe('number');
+  });
+});
+
+describe('todoReducer — toggle (slice 5.2)', () => {
+  const seed: Todo[] = [
+    makeTodo({ id: 'a', title: 'first', completed: false }),
+    makeTodo({ id: 'b', title: 'second', completed: false }),
+  ];
+
+  it('5.2.2 flips the completed flag of the matching todo', () => {
+    const next = todoReducer(seed, { type: 'toggle', id: 'a' });
+    expect(next.find((t) => t.id === 'a')?.completed).toBe(true);
+    const back = todoReducer(next, { type: 'toggle', id: 'a' });
+    expect(back.find((t) => t.id === 'a')?.completed).toBe(false);
+  });
+
+  it('4.4 toggles only the matching todo, leaving others unchanged', () => {
+    const next = todoReducer(seed, { type: 'toggle', id: 'a' });
+    expect(next.find((t) => t.id === 'b')?.completed).toBe(false);
+  });
+
+  it('is a no-op for an unknown id', () => {
+    const next = todoReducer(seed, { type: 'toggle', id: 'missing' });
+    expect(next.map((t) => t.completed)).toEqual([false, false]);
+  });
+
+  it('toggleTodo builds a toggle action', () => {
+    expect(toggleTodo('a')).toEqual({ type: 'toggle', id: 'a' });
   });
 });

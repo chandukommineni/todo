@@ -19,6 +19,12 @@ export function todoReducer(state: Todo[], action: TodoAction): Todo[] {
       // Invariant 4.1 — newest first.
       return [todo, ...state];
     }
+    case 'toggle': {
+      // Invariant 4.4 — affects exactly the matching todo.
+      return state.map((todo) =>
+        todo.id === action.id ? { ...todo, completed: !todo.completed } : todo,
+      );
+    }
     default:
       return state;
   }
@@ -34,4 +40,8 @@ function generateId(): string {
 /** Action creator: builds an `add` action with a fresh id and timestamp. */
 export function addTodo(title: string): TodoAction {
   return { type: 'add', id: generateId(), title, createdAt: Date.now() };
+}
+
+export function toggleTodo(id: string): TodoAction {
+  return { type: 'toggle', id };
 }

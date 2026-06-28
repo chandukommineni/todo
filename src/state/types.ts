@@ -7,4 +7,5 @@ export interface Todo {
 }
 
 export type TodoAction =
-  | { type: 'add'; id: string; title: string; createdAt: number };
+  | { type: 'add'; id: string; title: string; createdAt: number }
+  | { type: 'toggle'; id: string };

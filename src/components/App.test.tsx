@@ -1,15 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { screen, within } from '@testing-library/react';
-import userEvent, { type UserEvent } from '@testing-library/user-event';
+import userEvent from '@testing-library/user-event';
 import { renderApp } from '../test/renderApp';
-
-function getInput(): HTMLElement {
-  return screen.getByRole('textbox', { name: /new todo/i });
-}
-
-async function addItem(user: UserEvent, text: string): Promise<void> {
-  await user.type(getInput(), `${text}{Enter}`);
-}
+import { addItem, getInput } from '../test/helpers';
 
 describe('App — capture and list (slice 5.1)', () => {
   it('5.1.1 renders the shell: heading, focused input, and Add button', () => {
