@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { todoReducer, addTodo, toggleTodo } from './todoReducer';
+import { todoReducer, addTodo, toggleTodo, deleteTodo } from './todoReducer';
 import type { Todo } from './types';
 
 const makeTodo = (over: Partial<Todo> = {}): Todo => ({
@@ -74,5 +74,31 @@ describe('todoReducer — toggle (slice 5.2)', () => {
 
   it('toggleTodo builds a toggle action', () => {
     expect(toggleTodo('a')).toEqual({ type: 'toggle', id: 'a' });
+  });
+});
+
+describe('todoReducer — delete (slice 5.3)', () => {
+  const seed: Todo[] = [
+    makeTodo({ id: 'a', title: 'first' }),
+    makeTodo({ id: 'b', title: 'second' }),
+  ];
+
+  it('5.3.2 removes only the matching todo', () => {
+    const next = todoReducer(seed, { type: 'delete', id: 'a' });
+    expect(next.map((t) => t.id)).toEqual(['b']);
+  });
+
+  it('is a no-op for an unknown id', () => {
+    const next = todoReducer(seed, { type: 'delete', id: 'missing' });
+    expect(next.map((t) => t.id)).toEqual(['a', 'b']);
+  });
+
+  it('does not mutate the input array', () => {
+    todoReducer(seed, { type: 'delete', id: 'a' });
+    expect(seed.map((t) => t.id)).toEqual(['a', 'b']);
+  });
+
+  it('deleteTodo builds a delete action', () => {
+    expect(deleteTodo('a')).toEqual({ type: 'delete', id: 'a' });
   });
 });

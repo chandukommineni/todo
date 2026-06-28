@@ -161,10 +161,10 @@ Each todo row gains a delete control. Activating it removes that single item fro
 
 **Acceptance criteria**
 
-- [ ] **5.3.1** Each todo row renders a delete control.
-- [ ] **5.3.2** Activating a row's delete control removes exactly that todo; all other todos remain.
-- [ ] **5.3.3** After a delete, the "N items left" counter reflects the new active count.
-- [ ] **5.3.4** Deleting the last remaining todo restores the no-todos empty-state message.
+- [x] **5.3.1** Each todo row renders a delete control.
+- [x] **5.3.2** Activating a row's delete control removes exactly that todo; all other todos remain.
+- [x] **5.3.3** After a delete, the "N items left" counter reflects the new active count.
+- [x] **5.3.4** Deleting the last remaining todo restores the no-todos empty-state message.
 
 **Accessibility (advisory, non-blocking — §6.2):** the delete control is a real button with an accessible name (e.g. "Delete <title>") and is keyboard-activatable.
 

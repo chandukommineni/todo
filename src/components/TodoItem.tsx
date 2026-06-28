@@ -1,5 +1,5 @@
 import type { Todo } from '../state/types';
-import { toggleTodo } from '../state/todoReducer';
+import { toggleTodo, deleteTodo } from '../state/todoReducer';
 import { useTodoDispatch } from '../state/TodoProvider';
 
 export function TodoItem({ todo }: { todo: Todo }) {
@@ -20,6 +20,14 @@ export function TodoItem({ todo }: { todo: Todo }) {
         }
       />
       <span className="todo__title">{todo.title}</span>
+      <button
+        type="button"
+        className="todo__delete"
+        onClick={() => dispatch(deleteTodo(todo.id))}
+        aria-label={`Delete ${todo.title}`}
+      >
+        ✕
+      </button>
     </li>
   );
 }

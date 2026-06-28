@@ -25,6 +25,10 @@ export function todoReducer(state: Todo[], action: TodoAction): Todo[] {
         todo.id === action.id ? { ...todo, completed: !todo.completed } : todo,
       );
     }
+    case 'delete': {
+      // Invariant 4.4 — removes exactly the matching todo.
+      return state.filter((todo) => todo.id !== action.id);
+    }
     default:
       return state;
   }
@@ -44,4 +48,8 @@ export function addTodo(title: string): TodoAction {
 
 export function toggleTodo(id: string): TodoAction {
   return { type: 'toggle', id };
+}
+
+export function deleteTodo(id: string): TodoAction {
+  return { type: 'delete', id };
 }
